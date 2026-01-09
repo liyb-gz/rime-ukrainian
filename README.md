@@ -1,4 +1,6 @@
-# rime-ukrainian | 烏克蘭語拉丁轉寫輸入法 | Українська латинська транслітерація
+# rime-ukrainian
+
+**Ukrainain Transliteration Input for Rime | 烏克蘭語拉丁轉寫輸入法 | Українська латинська транслітерація**
 
 ---
 
