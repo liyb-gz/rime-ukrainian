@@ -1,0 +1,79 @@
+# Rime schema
+# vim: set sw=2 sts=2 et:
+# encoding: utf-8
+
+schema:
+    schema_id: ukrainian
+    name: "烏克蘭語 Українська"
+    version: "2026.01.09"
+    author:
+        - Felix Li <liyb.gz@gmail.com>
+    description: |
+        烏克蘭語拉丁轉寫輸入法
+        使用 ASCII 拉丁字母輸入烏克蘭語西里爾字母。
+
+        基本映射：a→а, b→б, v→в, h→г, g→ґ, d→д...
+        複合字母：zh→ж, ch→ч, sh→ш, shch/shh→щ
+        消歧義：zgh/zhh→зг （因 zh→ж，需要特殊處理 зг）
+        軟音符：`→ь, ~→Ь
+        撇號：'→ʼ
+        標點：<→«, >→», $→₴, #→№, _→—
+
+switches:
+    - name: ascii_mode
+      reset: 0
+      states: [Українська, ASCII]
+
+ascii_composer:
+    good_old_caps_lock: true
+    switch_key:
+        Caps_Lock: noop
+        Shift_L: inline_ascii
+        Shift_R: commit_text
+        Control_L: noop
+        Control_R: noop
+
+engine:
+    processors:
+        - ascii_composer
+        - speller
+        - punctuator
+        - selector
+        - express_editor
+    segmentors:
+        - ascii_segmentor
+        - abc_segmentor
+        - punct_segmentor
+        - fallback_segmentor
+    translators:
+        - punct_translator
+        - table_translator
+
+menu:
+    alternative_select_keys: "123456789"
+
+speller:
+    alphabet: "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ`~'"
+    delimiter: ""
+    auto_select: true
+    auto_select_unique_candidate: true
+
+translator:
+    dictionary: ukrainian
+    enable_user_dict: false
+    enable_sentence: true
+    comment_format:
+        - xform/^~(.*)$/$1/
+
+punctuator:
+    use_space: true
+    half_shape: &punct
+        " ": { commit: " " }
+        "<": "«"
+        ">": "»"
+        '"': { pair: ["„", "“"] }
+        "$": "₴"
+        "#": "№"
+        "_": "—"
+        ".": { commit: "." }
+    full_shape: *punct

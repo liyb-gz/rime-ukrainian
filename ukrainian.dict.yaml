@@ -1,0 +1,165 @@
+# Rime dictionary
+# encoding: utf-8
+#
+# Ukrainian 烏克蘭語拉丁轉寫輸入法詞庫
+#
+# 使用說明：
+#   本輸入法將 ASCII 拉丁字母轉寫為烏克蘭語西里爾字母。
+#
+#   【基本字母】
+#     a→а  b→б  v/w→в  h→г  g→ґ  d→д  e→е
+#     z→з  y→и  i→і  j→й  k→к  l→л  m→м
+#     n→н  o→о  p→п  r→р  s→с  t→т  u→у
+#     f→ф  x→х  c→ц
+#
+#   【複合字母 (digraphs)】
+#     zh→ж  ch→ч  sh→ш  shch/shh→щ
+#     je/ye→є  ji/yi→ї  ju/yu→ю  ja/ya→я
+#
+#   【消歧義】
+#     zgh/zhh→зг （因 zh→ж，需要特殊處理 зг）
+#
+#   【軟音符與撇號】
+#     `→ь  ~→Ь  '→ʼ
+#
+# Author:
+#   - Felix Li <liyb.gz@gmail.com>
+#   - 2026.01.09
+#
+
+---
+name: ukrainian
+version: "2026.01.09"
+sort: original
+...
+
+# ===== 單字母映射 =====
+а	a
+А	A
+б	b
+Б	B
+в	v
+В	V
+в	w
+В	W
+г	h
+Г	H
+ґ	g
+Ґ	G
+д	d
+Д	D
+е	e
+Е	E
+з	z
+З	Z
+и	y
+И	Y
+і	i
+І	I
+й	j
+Й	J
+к	k
+К	K
+л	l
+Л	L
+м	m
+М	M
+н	n
+Н	N
+о	o
+О	O
+п	p
+П	P
+р	r
+Р	R
+с	s
+С	S
+т	t
+Т	T
+у	u
+У	U
+ф	f
+Ф	F
+х	x
+Х	X
+ц	c
+Ц	C
+
+# ===== 複合字母 (digraphs) =====
+
+# ж (zh)
+ж	zh
+Ж	Zh
+Ж	ZH
+
+# ч (ch)
+ч	ch
+Ч	Ch
+Ч	CH
+
+# ш (sh)
+ш	sh
+Ш	Sh
+Ш	SH
+
+# щ (shch / shh)
+щ	shch
+Щ	Shch
+Щ	SHCH
+щ	shh
+Щ	Shh
+Щ	SHH
+
+# є (je / ye)
+є	je
+Є	Je
+Є	JE
+є	ye
+Є	Ye
+Є	YE
+
+# ї (ji / yi)
+ї	ji
+Ї	Ji
+Ї	JI
+ї	yi
+Ї	Yi
+Ї	YI
+
+# ю (ju / yu)
+ю	ju
+Ю	Ju
+Ю	JU
+ю	yu
+Ю	Yu
+Ю	YU
+
+# я (ja / ya)
+я	ja
+Я	Ja
+Я	JA
+я	ya
+Я	Ya
+Я	YA
+
+# ===== 消歧義：зг =====
+# 由於 zh→ж ，需要特殊處理 зг 的輸入
+
+# зг (zgh - 前置插入 g)
+зг	zgh
+ЗГ	ZGH
+Зг	Zgh
+
+# зг (zhh - 後置修正)
+зг	zhh
+ЗГ	ZHH
+Зг	Zhh
+
+# ===== 軟音符與撇號 =====
+
+# 軟音符
+ь	`
+Ь	~
+
+# 烏克蘭語撇號
+ʼ	'
